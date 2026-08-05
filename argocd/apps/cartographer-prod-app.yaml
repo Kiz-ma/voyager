@@ -1,0 +1,30 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: cartographer-prod
+  namespace: argocd
+  annotations:
+    argocd-image-updater.argoproj.io/image-list: mydb=postgres
+    argocd-image-updater.argoproj.io/mydb.update-strategy: semver
+    argocd-image-updater.argoproj.io/mydb.allow-tags: regexp:^15-alpine$
+    argocd-image-updater.argoproj.io/write-back-method: git
+spec:
+  project: cloud-cartographer
+  source:
+    repoURL: https://gitea.kood.tech/kenetjets/cloud-cartographer.git
+    targetRevision: main
+    path: helm/cloud-cartographer
+    helm:
+      valueFiles:
+      - ../../environments/prod/values.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: prod
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+    - CreateNamespace=true
+    - PruneLast=true
+    - RespectIgnoreDifferences=true

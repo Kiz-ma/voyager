@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "cloud-cartographer.fullname" . }}-backend-main
+  labels:
+    {{- include "cloud-cartographer.labels" . | nindent 4 }}
+data:
+  main.py: |
+{{- .Files.Get "files/main.py" | nindent 4 }}
