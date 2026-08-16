@@ -1,0 +1,70 @@
+stages:
+  - test
+  - build
+  - deploy_test
+  - deploy_prod
+
+variables:
+  # To be replaced with actual GCP Artifact Registry URL when account is ready
+  DOCKER_REGISTRY: "REGION-docker.pkg.dev/PROJECT_ID/REPOSITORY"
+  # To be replaced with ArgoCD Server URL
+  ARGOCD_SERVER: "argocd.example.com"
+
+test_backend:
+  stage: test
+  image: golang:1.20
+  script:
+    - cd sample-app/backend
+    - go test ./...
+
+build_docker:
+  stage: build
+  image: docker:24.0.5
+  services:
+    - docker:24.0.5-dind
+  script:
+    - echo "Logging in to Google Artifact Registry..."
+    # - echo $GCP_SERVICE_ACCOUNT_KEY | docker login -u _json_key --password-stdin https://$DOCKER_REGISTRY
+    - docker build -t $DOCKER_REGISTRY/frontend:$CI_COMMIT_SHA sample-app/frontend
+    - docker push $DOCKER_REGISTRY/frontend:$CI_COMMIT_SHA
+    - docker build -t $DOCKER_REGISTRY/backend:$CI_COMMIT_SHA sample-app/backend
+    - docker push $DOCKER_REGISTRY/backend:$CI_COMMIT_SHA
+
+deploy_test:
+  stage: deploy_test
+  image: alpine/k8s:1.28.2
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+  script:
+    - echo "Downloading ArgoCD CLI..."
+    - curl -sSL -o argocd-linux-amd64 https://github.com/argoproj/argo-cd/releases/latest/download/argocd-linux-amd64
+    - chmod +x argocd-linux-amd64
+    - mv argocd-linux-amd64 /usr/local/bin/argocd
+    - echo "Updating ArgoCD App..."
+    # Update the image tag in git or directly via argocd parameter override
+    # - argocd app set test-frontend --helm-set image.tag=$CI_COMMIT_SHA --auth-token $ARGOCD_TOKEN --server $ARGOCD_SERVER --grpc-web
+    # - argocd app set test-backend --helm-set image.tag=$CI_COMMIT_SHA --auth-token $ARGOCD_TOKEN --server $ARGOCD_SERVER --grpc-web
+    # Sync and wait
+    # - argocd app sync test-frontend --auth-token $ARGOCD_TOKEN --server $ARGOCD_SERVER --grpc-web
+    # - argocd app wait test-frontend --auth-token $ARGOCD_TOKEN --server $ARGOCD_SERVER --grpc-web
+    # - argocd app sync test-backend --auth-token $ARGOCD_TOKEN --server $ARGOCD_SERVER --grpc-web
+    # - argocd app wait test-backend --auth-token $ARGOCD_TOKEN --server $ARGOCD_SERVER --grpc-web
+
+deploy_prod:
+  stage: deploy_prod
+  image: alpine/k8s:1.28.2
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+      when: manual
+  script:
+    - echo "Downloading ArgoCD CLI..."
+    - curl -sSL -o argocd-linux-amd64 https://github.com/argoproj/argo-cd/releases/latest/download/argocd-linux-amd64
+    - chmod +x argocd-linux-amd64
+    - mv argocd-linux-amd64 /usr/local/bin/argocd
+    - echo "Deploying to Production via ArgoCD..."
+    # - argocd app set prod-frontend --helm-set image.tag=$CI_COMMIT_SHA --auth-token $ARGOCD_TOKEN --server $ARGOCD_SERVER --grpc-web
+    # - argocd app set prod-backend --helm-set image.tag=$CI_COMMIT_SHA --auth-token $ARGOCD_TOKEN --server $ARGOCD_SERVER --grpc-web
+    # - argocd app sync prod-frontend --auth-token $ARGOCD_TOKEN --server $ARGOCD_SERVER --grpc-web
+    # - argocd app wait prod-frontend --auth-token $ARGOCD_TOKEN --server $ARGOCD_SERVER --grpc-web
+    # - argocd app sync prod-backend --auth-token $ARGOCD_TOKEN --server $ARGOCD_SERVER --grpc-web
+    # - argocd app wait prod-backend --auth-token $ARGOCD_TOKEN --server $ARGOCD_SERVER --grpc-web
