@@ -6,7 +6,7 @@ stages:
 
 variables:
   # To be replaced with actual GCP Artifact Registry URL when account is ready
-  DOCKER_REGISTRY: "REGION-docker.pkg.dev/PROJECT_ID/REPOSITORY"
+  DOCKER_REGISTRY: "europe-north1-docker.pkg.dev/voyager-shared-505721/voyager-repo"
   # To be replaced with ArgoCD Server URL
   ARGOCD_SERVER: "argocd.example.com"
 
