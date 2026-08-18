@@ -112,9 +112,12 @@ httpRoute:
 
 env:
   - name: POSTGRES_USER
-    value: "postgres"
+    value: "voyager"
   - name: POSTGRES_PASSWORD
-    value: "change_me_in_production_123"
+    valueFrom:
+      secretKeyRef:
+        name: backend-secret
+        key: POSTGRES_PASSWORD
   - name: POSTGRES_DB
     value: "postgres"
   - name: POSTGRES_SERVER_HOST
