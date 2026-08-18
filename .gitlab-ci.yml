@@ -32,13 +32,13 @@ deploy_test:
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
   script:
-    - apk add --no-cache git curl
-    - git config --global user.email "gitlab-ci@example.com"
-    - git config --global user.name "GitLab CI"
-    - git clone https://oauth2:${GITLAB_ACCESS_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git repo
-    - cd repo
-    - sed -i "s/^  tag:.*/  tag:\ \"$CI_COMMIT_SHA\"/g" sample-app/frontend/helm/values.yaml
-    - sed -i "s/^  tag:.*/  tag:\ \"$CI_COMMIT_SHA\"/g" sample-app/backend/helm/values.yaml
-    - git add sample-app/frontend/helm/values.yaml sample-app/backend/helm/values.yaml
-    - git commit -m "chore: bump image tags to $CI_COMMIT_SHA [skip ci]" || echo "No changes to commit"
-    - git push origin main
+    - 'apk add --no-cache git curl'
+    - 'git config --global user.email "gitlab-ci@example.com"'
+    - 'git config --global user.name "GitLab CI"'
+    - 'git clone https://oauth2:${GITLAB_ACCESS_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git repo'
+    - 'cd repo'
+    - 'sed -i "s/^  tag:.*/  tag: \"$CI_COMMIT_SHA\"/g" sample-app/frontend/helm/values.yaml'
+    - 'sed -i "s/^  tag:.*/  tag: \"$CI_COMMIT_SHA\"/g" sample-app/backend/helm/values.yaml'
+    - 'git add sample-app/frontend/helm/values.yaml sample-app/backend/helm/values.yaml'
+    - 'git commit -m "chore: bump image tags to $CI_COMMIT_SHA [skip ci]" || echo "No changes to commit"'
+    - 'git push origin main'
