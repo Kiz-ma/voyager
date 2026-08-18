@@ -28,7 +28,7 @@ build_docker:
     - docker:24.0.5-dind
   script:
     - echo "Logging in to Google Artifact Registry..."
-    - echo $GCP_SERVICE_ACCOUNT_KEY | docker login -u _json_key --password-stdin https://europe-north1-docker.pkg.dev
+    - echo "$GCP_SERVICE_ACCOUNT_KEY" | docker login -u _json_key --password-stdin https://europe-north1-docker.pkg.dev
     - docker build -t $DOCKER_REGISTRY/frontend:$CI_COMMIT_SHA sample-app/frontend
     - docker push $DOCKER_REGISTRY/frontend:$CI_COMMIT_SHA
     - docker build -t $DOCKER_REGISTRY/backend:$CI_COMMIT_SHA sample-app/backend
