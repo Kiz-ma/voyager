@@ -126,6 +126,8 @@ env:
     value: "secretive"
   - name: RUN_MIGRATION
     value: "true"
+  - name: CLIENT_URL
+    value: "http://test-public.kizma.eu"
 
 resources: {}
   # We usually recommend not to specify default resources and to leave this as a conscious
