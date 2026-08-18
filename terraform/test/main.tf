@@ -1,7 +1,26 @@
+# Enable required APIs
+locals {
+  services = [
+    "compute.googleapis.com",
+    "container.googleapis.com",
+    "sqladmin.googleapis.com",
+    "secretmanager.googleapis.com",
+    "dns.googleapis.com",
+    "servicenetworking.googleapis.com"
+  ]
+}
+
+resource "google_project_service" "services" {
+  for_each           = toset(local.services)
+  service            = each.key
+  disable_on_destroy = false
+}
+
 # VPC
 resource "google_compute_network" "vpc" {
   name                    = "voyager-vpc-test"
   auto_create_subnetworks = false
+  depends_on              = [google_project_service.services]
 }
 
 # Subnet
@@ -35,6 +54,7 @@ resource "google_secret_manager_secret" "db_password" {
   replication {
     auto {}
   }
+  depends_on = [google_project_service.services]
 }
 
 resource "google_secret_manager_secret_version" "db_password_version" {
@@ -42,11 +62,29 @@ resource "google_secret_manager_secret_version" "db_password_version" {
   secret_data = var.db_password
 }
 
+# Private Services Access (Required for Cloud SQL Private IP)
+resource "google_compute_global_address" "private_ip_alloc" {
+  name          = "private-ip-alloc"
+  purpose       = "VPC_PEERING"
+  address_type  = "INTERNAL"
+  prefix_length = 16
+  network       = google_compute_network.vpc.id
+  depends_on    = [google_project_service.services]
+}
+
+resource "google_service_networking_connection" "private_vpc_connection" {
+  network                 = google_compute_network.vpc.id
+  service                 = "servicenetworking.googleapis.com"
+  reserved_peering_ranges = [google_compute_global_address.private_ip_alloc.name]
+  depends_on              = [google_project_service.services]
+}
+
 # Cloud SQL (PostgreSQL)
 resource "google_sql_database_instance" "postgres" {
   name             = "voyager-db-test"
   database_version = "POSTGRES_15"
   region           = var.region
+  depends_on       = [google_service_networking_connection.private_vpc_connection]
 
   settings {
     tier = "db-f1-micro"
@@ -137,6 +175,7 @@ resource "google_dns_managed_zone" "public_zone" {
   name        = "test-public-zone"
   dns_name    = "test-public.kizma.eu."
   description = "Public DNS zone for test environment"
+  depends_on  = [google_project_service.services]
 }
 
 # Private DNS Zone
@@ -150,5 +189,6 @@ resource "google_dns_managed_zone" "private_zone" {
       network_url = google_compute_network.vpc.id
     }
   }
+  depends_on  = [google_project_service.services]
 }
 

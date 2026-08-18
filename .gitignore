@@ -2,3 +2,7 @@
 main
 node_modules/
 build/
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl

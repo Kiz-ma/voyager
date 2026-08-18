@@ -11,12 +11,19 @@ resource "google_storage_bucket" "terraform_state" {
   }
 }
 
+# Enable Artifact Registry API
+resource "google_project_service" "artifactregistry" {
+  service            = "artifactregistry.googleapis.com"
+  disable_on_destroy = false
+}
+
 # Artifact Registry for Docker images
 resource "google_artifact_registry_repository" "voyager_repo" {
   location      = var.region
   repository_id = "voyager-repo"
   description   = "Docker repository for Voyager sample application"
   format        = "DOCKER"
+  depends_on    = [google_project_service.artifactregistry]
 }
 
 # Output the repository URL
