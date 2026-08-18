@@ -9,6 +9,13 @@ variables:
 test_backend:
   stage: test
   image: golang:1.20
+  services:
+    - name: postgres:15
+      alias: db
+  variables:
+    POSTGRES_USER: postgres_test
+    POSTGRES_PASSWORD: postgres_test
+    POSTGRES_DB: postgres_test
   script:
     - cd sample-app/backend
     - go test ./...
