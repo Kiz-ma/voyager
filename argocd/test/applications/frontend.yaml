@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: 'https://gitea.kood.tech/kenetjets/voyager.git'
+    repoURL: 'https://gitlab.com/kizma-group/voyager.git'
     path: 'sample-app/frontend/helm'
     targetRevision: HEAD
   destination:

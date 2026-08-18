@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "voyager-shared-505721",
+  "private_key_id": "a680e2a6c29aa07a8a83951be787a5c23583886e",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQCmAvARBUh7GOTS\n9q6hh7aTXX+bPwqPsdKIbI4aOh/7OTOCHj+8G0ZcQ/7tHlC8s0/O+GF9wQnoy+ZI\nG6yVwQ45StjSHaxRUcJXvcRXg170Opu4SFAjSOghIcR3bb6P714opUzX0VNEU8vw\nhpEcLOU/HCwI9J09/S7P8mPHty34BJr3ZmqDi6sGjnfE9ss0WU02fOIBpn2UmOt4\noz+mCNtW5Q82XTWOZ30M3DwCjJWiaH9OFFoFf7ASukHtKuB4mY9xZCCvxPgV3RcK\nmiq7xLaKsJG4i+ZdwZJfBi5Wyx7VvcP9HzHlSZIjgJnc4vaWDbYs4CEgNZIr21SZ\nCiS4b32DAgMBAAECggEAAf/4D2RuZpk6rHXvTZ/aabUPI/oi8O8195HDNnqrxvV9\n8tvVbbkwZE0nZYjfdR594CLq3b51FZpbOFQpBJbSSotlyEY2PLaM7kypcFpzSuLn\n3FT2ri4jKb8D5GJskMRT8I5pOhJZ+/E8fDXKyrmZu2Rl/Weg+02xAi1L2WyR/7Jd\niDqzfVftTz8gb6z1lF8b56da+ZuWsXuET/5ayqR/8B8Aib0NwFVp12mLx/1y5R0I\n9eF2cW4Sf0Lo3rp55wk6DYAZW4wSG4i40VlVMSRqS/Y+XieeH6gfX86ILno8pOUv\nehJHQO8MUdt1IvddnPCa4EC7bFssPf67hYAuw2CGLQKBgQDZVwDt3N4neR0ICan1\nrAY3phsAo8TLTDy1F4lyXjYvaAxz2Abo9nUNqfdCkY9nL+pc8cWn6w7m/RDAsl8z\ndh9LYFfilpQn782VBGLRnkCCP548biH1APhxMW2TumALsdScgvZjL3Sw45tiDY7S\n0a2Ra3L/gMPi1kLLuUlSFePK/wKBgQDDiph8eXicTULYsUg2NzMOLtvrwT7SheaS\n83K3t+vGe5e0QhjbI/jdCpI59OL0OR9D8sl700LtSwhOmdo5khS+uUmSroii4Ykm\n4qlPjs8gjbFvlp5hyk3m/0IIC1cX9hV05Bu7WSieKMiF+vC6xXCUBXwm8cYfJfA9\nkjCbAXWhfQKBgA/7MMtMyV0Xr8XOiBvTeWWQJj4mzKqyQWiDgYzSVqOnv/qosOFi\ndfr6O38+ms/YmyAYexM82oyroRa6RvvOvMBbJjs4HU7OeExz1RxayZ2KNgV1h7Ov\nTZVtMASD2NojSmHz01A5xhfXtK5CFvVzi5K81ujou/6rCKBYUIbjqytbAoGABQ0m\nhUiqCfeg+3IQ+H2SjxI80ilK0ytsWm15kC9rItR8hcaTV83lFui4AFFIL6DuItY5\nyD4b439ltooY7hXM/WRR9z0VAIgs/9kpIIoC5cdjRwuwCbytKIN9lDGezVqpETz3\nTm6uMu/Axl1GLLz+/IPrwiHKyXE0dJK7OLXf8Q0CgYB2YM92qvjG/1UwDkSfimqq\nTPZg1znudJOMdD5Hk+e8iS+fJO2iyk/Ar56cLMbw8DBi55SQ3mu1iwZOEoxbj3nO\nEQ3rfQpNyIajjEIcDU4rGNK7p0AJTGNIQTKdubXL9wQ0thKBZqCJlfa7lGdr7tY2\nkavgidl/GjT/vbe5pR4x1Q==\n-----END PRIVATE KEY-----\n",
+  "client_email": "gitlab-ci-sa@voyager-shared-505721.iam.gserviceaccount.com",
+  "client_id": "100907767431250937021",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/gitlab-ci-sa%40voyager-shared-505721.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}
