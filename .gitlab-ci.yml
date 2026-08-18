@@ -18,6 +18,7 @@ test_backend:
     POSTGRES_DB: postgres_test
   script:
     - cd sample-app/backend
+    - go get github.com/ansrivas/fiberprometheus/v2
     - go test ./...
 
 build_docker:
