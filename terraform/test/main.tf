@@ -192,3 +192,20 @@ resource "google_dns_managed_zone" "private_zone" {
   depends_on  = [google_project_service.services]
 }
 
+# DNS A Records
+resource "google_dns_record_set" "frontend_record" {
+  name         = google_dns_managed_zone.public_zone.dns_name
+  managed_zone = google_dns_managed_zone.public_zone.name
+  type         = "A"
+  ttl          = 300
+  rrdatas      = ["34.88.13.56"]
+}
+
+resource "google_dns_record_set" "backend_record" {
+  name         = "api.${google_dns_managed_zone.public_zone.dns_name}"
+  managed_zone = google_dns_managed_zone.public_zone.name
+  type         = "A"
+  ttl          = 300
+  rrdatas      = ["34.88.13.56"]
+}
+
