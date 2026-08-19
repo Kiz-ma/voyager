@@ -45,8 +45,26 @@ deploy_test:
     - 'git config --global user.name "GitLab CI"'
     - 'git clone https://oauth2:${GITLAB_ACCESS_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git repo'
     - 'cd repo'
-    - 'sed -i "s/^  tag:.*/  tag: \"$CI_COMMIT_SHA\"/g" sample-app/frontend/helm/values.yaml'
-    - 'sed -i "s/^  tag:.*/  tag: \"$CI_COMMIT_SHA\"/g" sample-app/backend/helm/values.yaml'
-    - 'git add sample-app/frontend/helm/values.yaml sample-app/backend/helm/values.yaml'
-    - 'git commit -m "chore: bump image tags to $CI_COMMIT_SHA [skip ci]" || echo "No changes to commit"'
+    - 'sed -i "s/^  tag:.*/  tag: \"$CI_COMMIT_SHA\"/g" sample-app/frontend/helm/values-test.yaml'
+    - 'sed -i "s/^  tag:.*/  tag: \"$CI_COMMIT_SHA\"/g" sample-app/backend/helm/values-test.yaml'
+    - 'git add sample-app/frontend/helm/values-test.yaml sample-app/backend/helm/values-test.yaml'
+    - 'git commit -m "chore: bump image tags to $CI_COMMIT_SHA for test [skip ci]" || echo "No changes to commit"'
+    - 'git push origin main'
+
+deploy_prod:
+  stage: deploy_prod
+  image: alpine:3.18
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+      when: manual
+  script:
+    - 'apk add --no-cache git curl'
+    - 'git config --global user.email "gitlab-ci@example.com"'
+    - 'git config --global user.name "GitLab CI"'
+    - 'git clone https://oauth2:${GITLAB_ACCESS_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git repo'
+    - 'cd repo'
+    - 'sed -i "s/^  tag:.*/  tag: \"$CI_COMMIT_SHA\"/g" sample-app/frontend/helm/values-prod.yaml'
+    - 'sed -i "s/^  tag:.*/  tag: \"$CI_COMMIT_SHA\"/g" sample-app/backend/helm/values-prod.yaml'
+    - 'git add sample-app/frontend/helm/values-prod.yaml sample-app/backend/helm/values-prod.yaml'
+    - 'git commit -m "chore: bump image tags to $CI_COMMIT_SHA for prod [skip ci]" || echo "No changes to commit"'
     - 'git push origin main'

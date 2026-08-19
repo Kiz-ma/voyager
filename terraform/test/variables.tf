@@ -22,3 +22,9 @@ variable "db_password" {
   sensitive   = true
   default     = "change_me_in_production_123"
 }
+
+variable "billing_account_id" {
+  description = "The billing account ID to attach budgets to"
+  type        = string
+  default     = "018057-C76444-B94FF1"
+}

@@ -1,0 +1,59 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: kube-prometheus-stack-prod
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://prometheus-community.github.io/helm-charts
+    chart: kube-prometheus-stack
+    targetRevision: 56.6.2
+    helm:
+      values: |
+        prometheus:
+          prometheusSpec:
+            nodeSelector:
+              pool: monitoring
+            tolerations:
+              - key: pool
+                operator: Equal
+                value: monitoring
+                effect: NoSchedule
+        alertmanager:
+          alertmanagerSpec:
+            nodeSelector:
+              pool: monitoring
+            tolerations:
+              - key: pool
+                operator: Equal
+                value: monitoring
+                effect: NoSchedule
+        grafana:
+          nodeSelector:
+            pool: monitoring
+          tolerations:
+            - key: pool
+              operator: Equal
+              value: monitoring
+              effect: NoSchedule
+        kube-state-metrics:
+          nodeSelector:
+            pool: monitoring
+          tolerations:
+            - key: pool
+              operator: Equal
+              value: monitoring
+              effect: NoSchedule
+        prometheus-node-exporter:
+          tolerations:
+            - operator: "Exists"
+  destination:
+    server: 'https://kubernetes.default.svc'
+    namespace: monitoring
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

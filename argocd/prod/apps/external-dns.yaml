@@ -1,0 +1,36 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: external-dns-prod
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://kubernetes-sigs.github.io/external-dns/
+    chart: external-dns
+    targetRevision: 1.14.3
+    helm:
+      values: |
+        provider: google
+        google:
+          project: "voyager-prod-505721"
+        txtOwnerId: "voyager-prod"
+        domainFilters:
+          - "test-public.kizma.eu"
+        policy: sync
+        nodeSelector:
+          pool: tools
+        tolerations:
+          - key: pool
+            operator: Equal
+            value: tools
+            effect: NoSchedule
+  destination:
+    server: 'https://kubernetes.default.svc'
+    namespace: external-dns
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
