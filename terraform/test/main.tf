@@ -134,6 +134,11 @@ resource "google_container_node_pool" "main_nodes" {
 
   node_config {
     machine_type = "e2-medium"
+    
+    labels = {
+      "pool" = "main"
+    }
+
     oauth_scopes = [
       "https://www.googleapis.com/auth/cloud-platform"
     ]
@@ -149,6 +154,17 @@ resource "google_container_node_pool" "tools_nodes" {
 
   node_config {
     machine_type = "e2-medium"
+    
+    labels = {
+      "pool" = "tools"
+    }
+    
+    taint {
+      key    = "pool"
+      value  = "tools"
+      effect = "NO_SCHEDULE"
+    }
+
     oauth_scopes = [
       "https://www.googleapis.com/auth/cloud-platform"
     ]
@@ -164,6 +180,17 @@ resource "google_container_node_pool" "monitoring_nodes" {
 
   node_config {
     machine_type = "e2-medium"
+    
+    labels = {
+      "pool" = "monitoring"
+    }
+    
+    taint {
+      key    = "pool"
+      value  = "monitoring"
+      effect = "NO_SCHEDULE"
+    }
+
     oauth_scopes = [
       "https://www.googleapis.com/auth/cloud-platform"
     ]
@@ -208,4 +235,6 @@ resource "google_dns_record_set" "backend_record" {
   ttl          = 300
   rrdatas      = ["34.88.13.56"]
 }
+
+
 

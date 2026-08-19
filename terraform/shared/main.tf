@@ -9,6 +9,16 @@ resource "google_storage_bucket" "terraform_state" {
   versioning {
     enabled = true
   }
+
+  lifecycle_rule {
+    condition {
+      age = 30
+      num_newer_versions = 5
+    }
+    action {
+      type = "Delete"
+    }
+  }
 }
 
 # Enable Artifact Registry API
@@ -24,9 +34,45 @@ resource "google_artifact_registry_repository" "voyager_repo" {
   description   = "Docker repository for Voyager sample application"
   format        = "DOCKER"
   depends_on    = [google_project_service.artifactregistry]
+
+  cleanup_policies {
+    id     = "delete-old-versions"
+    action = "DELETE"
+    condition {
+      older_than = "2592000s" # 30 days
+    }
+  }
+  
+  cleanup_policies {
+    id     = "keep-minimum-versions"
+    action = "KEEP"
+    condition {
+      newer_than = "86400s" # 1 day
+    }
+  }
 }
 
 # Output the repository URL
 output "repository_url" {
   value = "${google_artifact_registry_repository.voyager_repo.location}-docker.pkg.dev/${var.project_id}/${google_artifact_registry_repository.voyager_repo.repository_id}"
 }
+
+# Cloud Storage bucket for Logs
+resource "google_storage_bucket" "logs_bucket" {
+  name          = "${var.project_id}-logs"
+  location      = var.region
+  force_destroy = true
+
+  uniform_bucket_level_access = true
+
+  lifecycle_rule {
+    condition {
+      age = 90
+    }
+    action {
+      type = "Delete"
+    }
+  }
+}
+
+

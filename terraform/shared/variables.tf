@@ -9,3 +9,9 @@ variable "region" {
   type        = string
   default     = "europe-north1"
 }
+
+variable "billing_account_id" {
+  description = "The billing account ID to attach budgets to"
+  type        = string
+  default     = "018057-C76444-B94FF1"
+}
