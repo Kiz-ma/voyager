@@ -21,6 +21,7 @@ test_backend:
     SERVER_PORT: "8080"
     RUN_MIGRATION: "true"
     ENV: "test"
+    POSTGRES_SERVER_HOST: "db"
   script:
     - cd sample-app/backend
     - touch .env.test
