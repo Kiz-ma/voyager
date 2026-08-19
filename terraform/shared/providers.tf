@@ -1,4 +1,8 @@
 terraform {
+  backend "gcs" {
+    bucket = "voyager-shared-505721-terraform-state"
+    prefix = "terraform/shared/state"
+  }
   required_providers {
     google = {
       source  = "hashicorp/google"

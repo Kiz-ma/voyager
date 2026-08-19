@@ -32,6 +32,24 @@ resource "google_compute_subnetwork" "subnet" {
   private_ip_google_access = true
 }
 
+# Firewall Rule for Internal Communication
+resource "google_compute_firewall" "internal" {
+  name    = "voyager-allow-internal-test"
+  network = google_compute_network.vpc.name
+
+  allow {
+    protocol = "tcp"
+  }
+  allow {
+    protocol = "udp"
+  }
+  allow {
+    protocol = "icmp"
+  }
+
+  source_ranges = ["10.0.0.0/8"]
+}
+
 # Cloud Router
 resource "google_compute_router" "router" {
   name    = "voyager-router-test"

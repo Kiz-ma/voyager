@@ -67,7 +67,7 @@ resource "google_storage_bucket" "logs_bucket" {
 
   lifecycle_rule {
     condition {
-      age = 90
+      age = 30
     }
     action {
       type = "Delete"
