@@ -1,5 +1,7 @@
 # Voyager Project
 
+🔗 **[GitLab Repository Link](https://gitlab.com/kizma-group/voyager)**
+
 This repository contains the infrastructure, application code, and CI/CD configuration for the Voyager sample application.
 
 ## Project Overview
