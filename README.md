@@ -1,7 +1,7 @@
 # Voyager Project
 
 🔗 **[GitLab Repository Link](https://gitlab.com/kizma-group/voyager)**
-🌍 **[Live Application (Test Environment)](http://test-public.kizma.eu/)**
+🔗 **[Live Application (Test Environment)](http://test-public.kizma.eu/)**
 
 This repository contains the infrastructure, application code, and CI/CD configuration for the Voyager sample application.
 
