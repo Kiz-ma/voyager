@@ -2,6 +2,7 @@ stages:
   - test
   - build
   - deploy_test
+  - deploy_prod
 
 variables:
   DOCKER_REGISTRY: "europe-north1-docker.pkg.dev/voyager-shared-505721/voyager-repo"
