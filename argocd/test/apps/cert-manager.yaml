@@ -1,0 +1,46 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: cert-manager-test
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://charts.jetstack.io
+    chart: cert-manager
+    targetRevision: v1.12.0
+    helm:
+      values: |
+        installCRDs: true
+        nodeSelector:
+          pool: tools
+        tolerations:
+          - key: pool
+            operator: Equal
+            value: tools
+            effect: NoSchedule
+        webhook:
+          nodeSelector:
+            pool: tools
+          tolerations:
+            - key: pool
+              operator: Equal
+              value: tools
+              effect: NoSchedule
+        cainjector:
+          nodeSelector:
+            pool: tools
+          tolerations:
+            - key: pool
+              operator: Equal
+              value: tools
+              effect: NoSchedule
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: cert-manager
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
