@@ -6,4 +6,4 @@ metadata:
     {{- include "frontend-chart.labels" . | nindent 4 }}
 data:
   config.js: |
-    window.REACT_APP_API_URL = 'http://{{ .Values.apiHostname }}';
+    window.REACT_APP_API_URL = 'https://{{ .Values.apiHostname }}';
