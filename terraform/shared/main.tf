@@ -75,4 +75,17 @@ resource "google_storage_bucket" "logs_bucket" {
   }
 }
 
+# Cloud Logging Sink to route logs to the bucket
+resource "google_logging_project_sink" "shared_logs" {
+  name                   = "shared-logs-to-gcs"
+  destination            = "storage.googleapis.com/${google_storage_bucket.logs_bucket.name}"
+  unique_writer_identity = true
+}
+
+# Grant the Log Sink writer identity permission to write to the bucket
+resource "google_storage_bucket_iam_member" "log_writer" {
+  bucket = google_storage_bucket.logs_bucket.name
+  role   = "roles/storage.objectCreator"
+  member = google_logging_project_sink.shared_logs.writer_identity
+}
 

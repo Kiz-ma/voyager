@@ -123,7 +123,10 @@ env:
   - name: POSTGRES_SERVER_HOST
     value: "10.29.0.3"
   - name: JWT_KEY
-    value: "secretive"
+    valueFrom:
+      secretKeyRef:
+        name: backend-secret
+        key: JWT_KEY
   - name: RUN_MIGRATION
     value: "true"
   - name: CLIENT_URL

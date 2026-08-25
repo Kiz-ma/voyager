@@ -1,0 +1,17 @@
+{
+  "metadata": {
+    "annotations": {
+      "cert-manager.io/cluster-issuer": "letsencrypt-prod"
+    }
+  },
+  "spec": {
+    "tls": [
+      {
+        "hosts": [
+          "test-public.kizma.eu"
+        ],
+        "secretName": "frontend-tls"
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "spec": {
+    "template": {
+      "spec": {
+        "nodeSelector": {
+          "pool": "tools"
+        },
+        "tolerations": [
+          {
+            "key": "pool",
+            "operator": "Equal",
+            "value": "tools",
+            "effect": "NoSchedule"
+          }
+        ]
+      }
+    }
+  }
+}

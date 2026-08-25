@@ -253,6 +253,3 @@ resource "google_dns_record_set" "backend_record" {
   ttl          = 300
   rrdatas      = ["34.88.13.56"]
 }
-
-
-
