@@ -5,7 +5,10 @@
     {
       "type": "logs",
       "title": "Backend App Logs",
-      "datasource": "Loki",
+      "datasource": {
+        "type": "loki",
+        "uid": "Loki"
+      },
       "gridPos": {
         "x": 0,
         "y": 0,
