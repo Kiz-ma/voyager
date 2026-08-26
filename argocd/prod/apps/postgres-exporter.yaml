@@ -19,6 +19,36 @@ spec:
               name: backend-secret
               key: POSTGRES_PASSWORD
             database: postgres
+        extraManifests:
+          - apiVersion: external-secrets.io/v1beta1
+            kind: SecretStore
+            metadata:
+              name: gcp-secret-store-monitoring
+            spec:
+              provider:
+                gcpsm:
+                  projectID: voyager-prod-505721
+                  auth:
+                    secretRef:
+                      secretAccessKeySecretRef:
+                        name: eso-gcp-sa
+                        key: secret-access-credentials
+          - apiVersion: external-secrets.io/v1beta1
+            kind: ExternalSecret
+            metadata:
+              name: backend-external-secret-monitoring
+            spec:
+              refreshInterval: "1h"
+              secretStoreRef:
+                name: gcp-secret-store-monitoring
+                kind: SecretStore
+              target:
+                name: backend-secret
+                creationPolicy: Owner
+              data:
+              - secretKey: POSTGRES_PASSWORD
+                remoteRef:
+                  key: postgres-password
   destination:
     server: 'https://kubernetes.default.svc'
     namespace: monitoring
