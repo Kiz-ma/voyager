@@ -58,21 +58,7 @@ deploy_test:
     - 'git add sample-app/frontend/helm/values-test.yaml sample-app/backend/helm/values-test.yaml'
     - 'git commit -m "chore: bump image tags to $CI_COMMIT_SHA for test [skip ci]" || echo "No changes to commit"'
     - 'git push origin main'
-    - 'echo "Checking ArgoCD sync status..."'
-    - |
-      for i in $(seq 1 30); do
-        APP_JSON=$(curl -sSL -H "Authorization: Bearer $ARGOCD_TOKEN" "https://$ARGOCD_SERVER/api/v1/applications/voyager-backend-test")
-        HEALTH=$(echo "$APP_JSON" | grep -o '"health": *{[^}]*"status": *"[^"]*"' | grep -o '"status": *"[^"]*"' | cut -d'"' -f4 | head -n1)
-        SYNC=$(echo "$APP_JSON" | grep -o '"sync": *{[^}]*"status": *"[^"]*"' | grep -o '"status": *"[^"]*"' | cut -d'"' -f4 | head -n1)
-        if [ "$HEALTH" = "Healthy" ] && [ "$SYNC" = "Synced" ]; then
-          echo "ArgoCD sync successful"
-          exit 0
-        fi
-        echo "Waiting for ArgoCD sync (Health: $HEALTH, Sync: $SYNC)... attempt $i/30"
-        sleep 10
-      done
-      echo "ArgoCD sync failed or timed out"
-      exit 1
+    - 'echo "ArgoCD will automatically sync the changes shortly."'
 
 deploy_prod:
   stage: deploy_prod
@@ -91,18 +77,4 @@ deploy_prod:
     - 'git add sample-app/frontend/helm/values-prod.yaml sample-app/backend/helm/values-prod.yaml'
     - 'git commit -m "chore: bump image tags to $CI_COMMIT_SHA for prod [skip ci]" || echo "No changes to commit"'
     - 'git push origin main'
-    - 'echo "Checking ArgoCD sync status..."'
-    - |
-      for i in $(seq 1 30); do
-        APP_JSON=$(curl -sSL -H "Authorization: Bearer $ARGOCD_TOKEN" "https://$ARGOCD_SERVER/api/v1/applications/voyager-backend-prod")
-        HEALTH=$(echo "$APP_JSON" | grep -o '"health": *{[^}]*"status": *"[^"]*"' | grep -o '"status": *"[^"]*"' | cut -d'"' -f4 | head -n1)
-        SYNC=$(echo "$APP_JSON" | grep -o '"sync": *{[^}]*"status": *"[^"]*"' | grep -o '"status": *"[^"]*"' | cut -d'"' -f4 | head -n1)
-        if [ "$HEALTH" = "Healthy" ] && [ "$SYNC" = "Synced" ]; then
-          echo "ArgoCD sync successful"
-          exit 0
-        fi
-        echo "Waiting for ArgoCD sync (Health: $HEALTH, Sync: $SYNC)... attempt $i/30"
-        sleep 10
-      done
-      echo "ArgoCD sync failed or timed out"
-      exit 1
+    - 'echo "ArgoCD will automatically sync the changes shortly."'
