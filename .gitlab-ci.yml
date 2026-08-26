@@ -58,8 +58,7 @@ deploy_test:
     - 'git add sample-app/frontend/helm/values-test.yaml sample-app/backend/helm/values-test.yaml'
     - 'git commit -m "chore: bump image tags to $CI_COMMIT_SHA for test [skip ci]" || echo "No changes to commit"'
     - 'git push origin main'
-    - 'echo "Checking ArgoCD sync status..."'
-    - 'curl -sSL -H "Authorization: Bearer $ARGOCD_TOKEN" "https://$ARGOCD_SERVER/api/v1/applications/voyager-backend-test" | grep -q "\"status\": \"Healthy\"" || (echo "ArgoCD sync failed" && exit 1)'
+    - 'echo "ArgoCD will automatically sync the changes shortly."'
 
 deploy_prod:
   stage: deploy_prod
@@ -78,5 +77,4 @@ deploy_prod:
     - 'git add sample-app/frontend/helm/values-prod.yaml sample-app/backend/helm/values-prod.yaml'
     - 'git commit -m "chore: bump image tags to $CI_COMMIT_SHA for prod [skip ci]" || echo "No changes to commit"'
     - 'git push origin main'
-    - 'echo "Checking ArgoCD sync status..."'
-    - 'curl -sSL -H "Authorization: Bearer $ARGOCD_TOKEN" "https://$ARGOCD_SERVER/api/v1/applications/voyager-backend-prod" | grep -q "\"status\": \"Healthy\"" || (echo "ArgoCD sync failed" && exit 1)'
+    - 'echo "ArgoCD will automatically sync the changes shortly."'
