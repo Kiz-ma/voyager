@@ -11,6 +11,10 @@ spec:
     targetRevision: 6.5.0
     helm:
       values: |
+        serviceMonitor:
+          enabled: true
+          labels:
+            release: kube-prometheus-stack-prod
         config:
           datasource:
             host: REPLACE_WITH_PROD_DB_IP
