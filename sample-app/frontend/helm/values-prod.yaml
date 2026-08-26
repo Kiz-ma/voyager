@@ -19,3 +19,5 @@ ingress:
 
 nodeSelector:
   pool: main
+
+apiHostname: "api.kizma.eu"
