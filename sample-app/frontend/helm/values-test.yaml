@@ -15,4 +15,4 @@ nodeSelector:
   pool: main
 
 image:
-  tag: "30aa5988fa09ef5c623fbe93d80ef6bda1243bf5"
+  tag: "b8e08535741cb9ab90d416e928bee6aea0bd5186"
