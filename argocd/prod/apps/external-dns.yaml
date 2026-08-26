@@ -16,7 +16,7 @@ spec:
           project: "voyager-prod-505721"
         txtOwnerId: "voyager-prod"
         domainFilters:
-          - "test-public.kizma.eu"
+          - "kizma.eu"
         policy: sync
         nodeSelector:
           pool: tools
