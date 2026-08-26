@@ -17,7 +17,7 @@ spec:
             release: kube-prometheus-stack-prod
         config:
           datasource:
-            host: REPLACE_WITH_PROD_DB_IP
+            host: 10.40.0.2
             user: voyager
             passwordSecret:
               name: backend-secret
