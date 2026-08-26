@@ -12,6 +12,7 @@ spec:
     helm:
       values: |
         loki:
+          isDefault: false
           nodeSelector:
             pool: monitoring
           tolerations:
