@@ -158,6 +158,7 @@ resource "google_container_node_pool" "main_nodes" {
 
   node_config {
     machine_type = "e2-medium"
+    disk_size_gb = 20
     
     labels = {
       "pool" = "main"
@@ -178,6 +179,7 @@ resource "google_container_node_pool" "tools_nodes" {
 
   node_config {
     machine_type = "e2-medium"
+    disk_size_gb = 20
     
     labels = {
       "pool" = "tools"
@@ -204,6 +206,7 @@ resource "google_container_node_pool" "monitoring_nodes" {
 
   node_config {
     machine_type = "e2-medium"
+    disk_size_gb = 20
     
     labels = {
       "pool" = "monitoring"
