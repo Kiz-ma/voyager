@@ -7,7 +7,7 @@
       "title": "Backend App Logs",
       "datasource": {
         "type": "loki",
-        "uid": "Loki"
+        "uid": "${datasource}"
       },
       "gridPos": {
         "x": 0,
@@ -23,6 +23,17 @@
       ]
     }
   ],
+  "templating": {
+    "list": [
+      {
+        "hide": 2,
+        "name": "datasource",
+        "query": "loki",
+        "refresh": 1,
+        "type": "datasource"
+      }
+    ]
+  },
   "schemaVersion": 38,
   "version": 1
 }
